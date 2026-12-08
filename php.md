@@ -1,15 +1,22 @@
 # Install PHP
 
 
+## Add PHP repository (do this once on every server)
+
+Packages by Ondřej Surý, from packages.sury.org (it replaces the old `ppa:ondrej/php`).
+Works on Ubuntu 22.04, 24.04 and 26.04 (LTS only).
+
+```
+sudo rm -f /etc/apt/sources.list.d/ondrej-ubuntu-php-*
+curl -sSL https://packages.sury.org/php/README.txt | sudo bash
+```
+
+The first line removes the old PPA if it is there. The second adds the new repository and runs `apt update`.
+
+Check: `apt policy php8.4-fpm` should show `packages.sury.org`.
+
 ## To install php 7.4
 
-Update system package list:
-```
-sudo apt-get update
-apt-get install software-properties-common
-add-apt-repository ppa:ondrej/php
-apt-get update
-```
 Run installation
 ```
 apt-get install php-pear php7.4-curl php7.4-dev php7.4-gd php7.4-mbstring php7.4-zip php7.4-mysql php7.4-sqlite3 php7.4-xml php7.4-fpm php7.4-pgsql
@@ -19,7 +26,6 @@ apt-get install php-pear php7.4-curl php7.4-dev php7.4-gd php7.4-mbstring php7.4
 
 ```
 sudo dpkg -l | grep php | tee packages.txt
-sudo add-apt-repository ppa:ondrej/php 
 sudo apt update
 ```
 Run installation
